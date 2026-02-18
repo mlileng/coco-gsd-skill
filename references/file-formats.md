@@ -1,0 +1,384 @@
+# GSD File Format Reference
+
+Templates for all GSD-generated files.
+
+---
+
+## PROJECT.md
+
+```markdown
+# [Project Name]
+
+## Vision
+[One paragraph describing what this project is and why it exists]
+
+## Goals
+1. [Primary goal]
+2. [Secondary goal]
+3. [Tertiary goal]
+
+## Users
+**Primary:** [Who is the main user]
+**Secondary:** [Other users if any]
+
+## Tech Stack
+- **Language:** [Language and version]
+- **Framework:** [Framework if applicable]
+- **Database:** [Database if applicable]
+- **Hosting:** [Deployment target]
+
+## Constraints
+- [Technical constraint]
+- [Business constraint]
+- [Time constraint if any]
+
+## Success Criteria
+- [ ] [Measurable criterion 1]
+- [ ] [Measurable criterion 2]
+- [ ] [Measurable criterion 3]
+```
+
+---
+
+## REQUIREMENTS.md
+
+```markdown
+# Requirements
+
+## V1 (Must Have)
+
+### REQ-001: [Requirement Name]
+**Description:** [What this requirement means]
+**Acceptance Criteria:**
+- [ ] [Testable criterion]
+- [ ] [Testable criterion]
+
+### REQ-002: [Requirement Name]
+...
+
+## V2 (Nice to Have)
+
+### REQ-101: [Requirement Name]
+**Description:** [What this requirement means]
+**Acceptance Criteria:**
+- [ ] [Testable criterion]
+
+## Out of Scope
+- [Explicit exclusion 1]
+- [Explicit exclusion 2]
+
+## Technical Constraints
+- [Constraint 1]
+- [Constraint 2]
+```
+
+---
+
+## ROADMAP.md
+
+```markdown
+# Roadmap
+
+## Phase 1: [Phase Name]
+**Goal:** [What this phase delivers - one sentence]
+**Requirements:** REQ-001, REQ-002
+**Depends on:** None
+**Deliverables:**
+- [Concrete output 1]
+- [Concrete output 2]
+
+## Phase 2: [Phase Name]
+**Goal:** [What this phase delivers]
+**Requirements:** REQ-003, REQ-004
+**Depends on:** Phase 1
+**Deliverables:**
+- [Concrete output]
+
+## Phase 3: [Phase Name]
+...
+```
+
+---
+
+## STATE.md
+
+```markdown
+# GSD State
+
+## Current Phase
+**Phase:** [Number]
+**Status:** [NOT_STARTED | IN_PROGRESS | CONTEXT_COMPLETE | PLANNED | EXECUTING | COMPLETE]
+**Started:** [Timestamp]
+
+## Progress
+- Phase 1: [Status]
+- Phase 2: [Status]
+- Phase 3: [Status]
+
+## Completed Phases
+| Phase | Completed | Plans | Commits |
+|-------|-----------|-------|---------|
+| 1     | [date]    | 3     | 5       |
+
+## Next Action
+```
+[Suggested next command]
+```
+
+## Notes
+- [Any relevant notes about current state]
+```
+
+---
+
+## {NN}-CONTEXT.md
+
+```markdown
+# Phase [N] Context
+
+## Overview
+**Phase:** [Name from roadmap]
+**Requirements:** REQ-XXX, REQ-YYY
+**Goal:** [From roadmap]
+
+## Decisions
+
+### [Category 1 - e.g., UI/Visual]
+**Decision:** [What was decided]
+**Rationale:** [Why user chose this]
+**Implications:**
+- [What this means for implementation]
+- [Patterns to use]
+
+### [Category 2 - e.g., Data Model]
+**Decision:** [What was decided]
+**Rationale:** [Why user chose this]
+**Implications:**
+- [What this means for implementation]
+
+## Constraints
+- [Any constraints identified during discussion]
+
+## Open Questions
+- [Questions planner should research]
+
+## Patterns to Follow
+- [From CODEBASE.md - patterns to maintain]
+```
+
+---
+
+## {NN}-RESEARCH.md
+
+```markdown
+# Phase [N] Research
+
+## Overview
+Research conducted for Phase [N] implementation.
+
+## [Topic 1]
+
+### Question
+[What we needed to find out]
+
+### Findings
+[What we discovered]
+
+### Recommendation
+[What approach to use]
+
+### Sources
+- [File or URL 1]
+- [File or URL 2]
+
+## [Topic 2]
+...
+
+## Summary
+Key decisions for planning:
+1. [Decision 1]
+2. [Decision 2]
+```
+
+---
+
+## {NN}-{MM}-PLAN.md
+
+```markdown
+# Plan: [Task Name]
+
+## Metadata
+- **Phase:** [N]
+- **Plan:** [M]
+- **Wave:** [W]
+- **Depends on:** [Plan numbers] or "None"
+- **Requirements:** REQ-XXX, REQ-YYY
+
+## Objective
+[What this plan accomplishes - 1-2 sentences]
+
+## Context
+### From CONTEXT.md
+- [Relevant decision 1]
+- [Relevant decision 2]
+
+### From CODEBASE.md
+- [Relevant pattern 1]
+- [Relevant pattern 2]
+
+## Tasks
+
+### Task 1: [Name]
+**Goal:** [Specific outcome]
+
+**Steps:**
+1. [Specific action with detail]
+2. [Specific action with detail]
+3. [Specific action with detail]
+
+**Files:**
+| File | Action | Changes |
+|------|--------|---------|
+| `path/to/file.py` | CREATE | [What it contains] |
+| `path/to/other.py` | MODIFY | [What changes] |
+
+**Verification:**
+- [ ] [How to verify this task]
+
+### Task 2: [Name]
+**Goal:** [Specific outcome]
+
+**Steps:**
+1. [Specific action]
+2. [Specific action]
+
+**Files:**
+| File | Action | Changes |
+|------|--------|---------|
+| `path/to/file.py` | MODIFY | [What changes] |
+
+**Verification:**
+- [ ] [How to verify]
+
+## Acceptance Criteria
+- [ ] [Criterion from requirements]
+- [ ] [Criterion from requirements]
+
+## Commit
+```
+[type](scope): [description]
+
+[Body explaining WHAT changed and WHY]
+
+Refs: REQ-XXX
+```
+
+## Rollback
+If this plan fails:
+1. [How to undo changes]
+2. [Files to restore]
+
+## Notes
+- [Caveats]
+- [Edge cases]
+- [Things to watch out for]
+```
+
+---
+
+## CODEBASE.md
+
+```markdown
+# Codebase Map
+
+Generated by: gsd map-codebase
+Updated: [timestamp]
+
+## Tech Stack
+| Component | Technology | Version |
+|-----------|------------|---------|
+| Language | [lang] | [ver] |
+| Framework | [framework] | [ver] |
+| Database | [db] | [ver] |
+| Runtime | [runtime] | [ver] |
+
+## Directory Structure
+```
+project/
+├── src/              # [Purpose]
+│   ├── api/          # [Purpose]
+│   ├── models/       # [Purpose]
+│   └── utils/        # [Purpose]
+├── tests/            # [Purpose]
+├── scripts/          # [Purpose]
+└── config/           # [Purpose]
+```
+
+## Architecture
+
+### Component Diagram
+```
+[ASCII diagram or description of how components connect]
+```
+
+### Data Flow
+```
+[How data moves through the system]
+```
+
+## Key Patterns
+
+### Error Handling
+```[language]
+[Code example of how errors are handled]
+```
+
+### Authentication
+[How auth is implemented]
+
+### Data Access
+[ORM patterns, query patterns]
+
+### Configuration
+[How config is loaded and used]
+
+## Conventions
+
+### Naming
+| Type | Convention | Example |
+|------|------------|---------|
+| Files | [style] | `user_service.py` |
+| Classes | [style] | `UserService` |
+| Functions | [style] | `get_user_by_id` |
+| Variables | [style] | `user_count` |
+| Constants | [style] | `MAX_RETRIES` |
+
+### Code Organization
+- [How modules are structured]
+- [Where tests live relative to code]
+- [Import ordering conventions]
+
+## Entry Points
+| Entry Point | Purpose | File |
+|-------------|---------|------|
+| Main | [purpose] | `src/main.py` |
+| CLI | [purpose] | `src/cli.py` |
+| API | [purpose] | `src/api/app.py` |
+
+## Concerns
+
+### Technical Debt
+| Issue | Location | Priority |
+|-------|----------|----------|
+| [Issue] | `path/to/file` | High/Med/Low |
+
+### Sensitive Areas
+| Area | Why Sensitive | Files |
+|------|---------------|-------|
+| [Area] | [Reason] | `path/to/files` |
+
+### External Dependencies
+| Dependency | Purpose | Risk |
+|------------|---------|------|
+| [Service] | [What it does] | [What if it fails] |
+```
