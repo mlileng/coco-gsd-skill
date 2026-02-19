@@ -15,6 +15,32 @@ Initialize a new project through deep questioning, optional research, requiremen
 
 ## Workflow
 
+### Step 0: Resolve Project Directory
+
+**Goal:** Determine where to create `.planning/` files.
+
+**Detection order:**
+1. Check if user specified path: `in /path`, `for /path`, `at /path`, `--project /path`
+2. Check if `.planning/` exists in cwd → use cwd
+3. Check if `.git/` exists in cwd → use cwd
+4. Walk UP from cwd looking for `.planning/` or `.git/`
+5. **Ask user:** "Where should I create the project? (provide absolute path or use current directory)"
+
+**Once resolved:**
+- Store as `PROJECT_PATH` for all subsequent operations
+- All file paths become `{PROJECT_PATH}/.planning/...`
+- Create `.planning/` directory if it doesn't exist
+
+**Confirm with user:**
+```
+Project directory: {PROJECT_PATH}
+GSD files will be created in: {PROJECT_PATH}/.planning/
+
+Is this correct?
+```
+
+---
+
 ### Step 1: Deep Questioning
 
 **Goal:** Understand the project completely before any planning.
@@ -73,7 +99,7 @@ Use Task tool with subagent_type=Explore for each area:
 - "Investigate libraries for [requirement]"
 ```
 
-Compile findings into `.gsd/research/` directory.
+Compile findings into `.planning/research/` directory.
 
 ---
 
@@ -148,7 +174,7 @@ Ask: "Here's the proposed roadmap. Does this sequence make sense? Any phases you
 
 **Goal:** Create GSD tracking files.
 
-Create `.gsd/` directory with:
+Create `.planning/` directory with:
 
 1. **PROJECT.md** - Vision, goals, users, tech stack
 2. **REQUIREMENTS.md** - Categorized requirements
@@ -175,7 +201,7 @@ Run: discuss-phase 1
 ## Output
 
 ```
-.gsd/
+.planning/
 ├── PROJECT.md
 ├── REQUIREMENTS.md
 ├── ROADMAP.md

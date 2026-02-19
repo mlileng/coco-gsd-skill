@@ -10,7 +10,7 @@ Research the implementation approach and create atomic task plans that can each 
 
 ## Prerequisites
 
-- `.gsd/phases/{NN}-CONTEXT.md` exists (from discuss-phase)
+- `.planning/phases/{NN}-CONTEXT.md` exists (from discuss-phase)
 - Or user explicitly wants to skip context discussion
 
 ## Why Atomic Plans?
@@ -24,14 +24,30 @@ Context rot happens when the context window fills with conversation history, cau
 
 ## Workflow
 
+### Step 0: Resolve Project Directory
+
+**Goal:** Find the GSD project to work with.
+
+**Detection order:**
+1. Check if user specified path: `in /path`, `for /path`, `at /path`, `--project /path`
+2. Check if `.planning/STATE.md` exists in cwd → read and use PROJECT_PATH from it
+3. Walk UP from cwd looking for `.planning/STATE.md` → read PROJECT_PATH
+4. **Error:** "No GSD project found. Run 'gsd new-project' first or specify path."
+
+**Once resolved:**
+- Verify `{PROJECT_PATH}/.planning/ROADMAP.md` exists
+- All file operations use `{PROJECT_PATH}/.planning/...`
+
+---
+
 ### Step 1: Load Context
 
 **Actions:**
 
-1. Read `.gsd/ROADMAP.md` for phase goals
-2. Read `.gsd/phases/{NN}-CONTEXT.md` for decisions
-3. Read `.gsd/REQUIREMENTS.md` for acceptance criteria
-4. Read `.gsd/CODEBASE.md` for patterns (if exists)
+1. Read `.planning/ROADMAP.md` for phase goals
+2. Read `.planning/phases/{NN}-CONTEXT.md` for decisions
+3. Read `.planning/REQUIREMENTS.md` for acceptance criteria
+4. Read `.planning/CODEBASE.md` for patterns (if exists)
 
 **Identify:**
 - What needs to be built
@@ -61,7 +77,7 @@ Find: [specific patterns, libraries, approaches]"
 - Integration points with existing code
 - Edge cases and error handling
 
-**Compile findings into `.gsd/phases/{NN}-RESEARCH.md`**
+**Compile findings into `.planning/phases/{NN}-RESEARCH.md`**
 
 ---
 
@@ -96,7 +112,7 @@ Group into waves:
 
 **Goal:** Write detailed plan for each task.
 
-For each task, create `.gsd/phases/{NN}-{MM}-PLAN.md`:
+For each task, create `.planning/phases/{NN}-{MM}-PLAN.md`:
 
 ```markdown
 # Plan: [Task Name]
@@ -191,7 +207,7 @@ Review the plans? Or ready to execute?
 ## Output
 
 ```
-.gsd/phases/
+.planning/phases/
 ├── {NN}-CONTEXT.md      # (from discuss-phase)
 ├── {NN}-RESEARCH.md     # Research findings
 ├── {NN}-01-PLAN.md      # First task plan
@@ -201,7 +217,7 @@ Review the plans? Or ready to execute?
 
 ## Next Step
 
-Update `.gsd/STATE.md`:
+Update `.planning/STATE.md`:
 ```markdown
 ## Current Phase
 Phase: [N]

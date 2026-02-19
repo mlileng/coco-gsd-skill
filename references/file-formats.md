@@ -105,6 +105,11 @@ Templates for all GSD-generated files.
 ```markdown
 # GSD State
 
+## Project
+**Path:** /absolute/path/to/project
+**Detected:** [timestamp]
+**Method:** [user-specified | found-.gsd | found-.git | cwd]
+
 ## Current Phase
 **Phase:** [Number]
 **Status:** [NOT_STARTED | IN_PROGRESS | CONTEXT_COMPLETE | PLANNED | EXECUTING | COMPLETE]

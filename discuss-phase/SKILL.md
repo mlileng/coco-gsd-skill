@@ -10,7 +10,7 @@ Capture user preferences for a phase BEFORE research and planning. This shapes w
 
 ## Prerequisites
 
-- `.gsd/ROADMAP.md` exists
+- `.planning/ROADMAP.md` exists
 - Phase number specified or inferred from STATE.md
 
 ## Why This Step Matters
@@ -26,13 +26,29 @@ The roadmap has 1-2 sentences per phase. That's not enough context to build what
 
 ## Workflow
 
+### Step 0: Resolve Project Directory
+
+**Goal:** Find the GSD project to work with.
+
+**Detection order:**
+1. Check if user specified path: `in /path`, `for /path`, `at /path`, `--project /path`
+2. Check if `.planning/STATE.md` exists in cwd → read and use PROJECT_PATH from it
+3. Walk UP from cwd looking for `.planning/STATE.md` → read PROJECT_PATH
+4. **Error:** "No GSD project found. Run 'gsd new-project' first or specify path."
+
+**Once resolved:**
+- Read `{PROJECT_PATH}/.planning/STATE.md` to get current phase
+- All file operations use `{PROJECT_PATH}/.planning/...`
+
+---
+
 ### Step 1: Load Phase Context
 
 **Actions:**
 
-1. Read `.gsd/ROADMAP.md` to get phase details
-2. Read `.gsd/REQUIREMENTS.md` for requirement details
-3. Read `.gsd/CODEBASE.md` if exists (for patterns to follow)
+1. Read `.planning/ROADMAP.md` to get phase details
+2. Read `.planning/REQUIREMENTS.md` for requirement details
+3. Read `.planning/CODEBASE.md` if exists (for patterns to follow)
 4. Identify the phase number (ask if not specified)
 
 ---
@@ -94,7 +110,7 @@ What are your preferences?
 
 **Goal:** Document all decisions for planning.
 
-Create `.gsd/phases/{NN}-CONTEXT.md`:
+Create `.planning/phases/{NN}-CONTEXT.md`:
 
 ```markdown
 # Phase [N] Context
@@ -151,13 +167,13 @@ Does this capture your preferences? Ready to proceed to planning?
 ## Output
 
 ```
-.gsd/phases/
+.planning/phases/
 └── {NN}-CONTEXT.md    # Decisions for phase N
 ```
 
 ## Next Step
 
-Update `.gsd/STATE.md`:
+Update `.planning/STATE.md`:
 ```markdown
 ## Current Phase
 Phase: [N]

@@ -10,7 +10,7 @@ Execute planned tasks with fresh context for each plan. Maximizes quality by avo
 
 ## Prerequisites
 
-- `.gsd/phases/{NN}-*-PLAN.md` files exist (from plan-phase)
+- `.planning/phases/{NN}-*-PLAN.md` files exist (from plan-phase)
 - Phase number specified or inferred from STATE.md
 
 ## Why Fresh Context?
@@ -27,12 +27,29 @@ After ~100k tokens of conversation, quality degrades:
 
 ## Workflow
 
+### Step 0: Resolve Project Directory
+
+**Goal:** Find the GSD project to work with.
+
+**Detection order:**
+1. Check if user specified path: `in /path`, `for /path`, `at /path`, `--project /path`
+2. Check if `.planning/STATE.md` exists in cwd → read and use PROJECT_PATH from it
+3. Walk UP from cwd looking for `.planning/STATE.md` → read PROJECT_PATH
+4. **Error:** "No GSD project found. Run 'gsd new-project' first or specify path."
+
+**Once resolved:**
+- Verify `{PROJECT_PATH}/.planning/phases/{NN}-*-PLAN.md` files exist
+- All file operations use `{PROJECT_PATH}/.planning/...`
+- When launching sub-agents, ALWAYS include: `Project directory: {PROJECT_PATH}`
+
+---
+
 ### Step 1: Load Execution Context
 
 **Actions:**
 
-1. Read `.gsd/STATE.md` to get current phase
-2. List `.gsd/phases/{NN}-*-PLAN.md` files
+1. Read `.planning/STATE.md` to get current phase
+2. List `.planning/phases/{NN}-*-PLAN.md` files
 3. Identify wave structure from plan metadata
 4. Determine which plans are completed (check git history)
 
@@ -265,7 +282,7 @@ Which mode?
 - Test results
 
 **After completion:**
-- Updated `.gsd/STATE.md`
+- Updated `.planning/STATE.md`
 - Summary of all changes
 - Next steps
 

@@ -16,6 +16,32 @@ Analyze an existing codebase to understand architecture, patterns, conventions, 
 
 ## Workflow
 
+### Step 0: Resolve Project Directory
+
+**Goal:** Determine which codebase to analyze.
+
+**Detection order:**
+1. Check if user specified path: `in /path`, `for /path`, `at /path`, `--project /path`
+2. Check if `.planning/STATE.md` exists → read PROJECT_PATH from it
+3. Check if `.git/` exists in cwd → use cwd
+4. Walk UP from cwd looking for `.git/`
+5. **Ask user:** "Which codebase should I analyze? (provide absolute path)"
+
+**Once resolved:**
+- Store as `PROJECT_PATH` for all subsequent operations
+- All analysis is scoped to `{PROJECT_PATH}/`
+- Output goes to `{PROJECT_PATH}/.planning/CODEBASE.md`
+
+**Confirm with user:**
+```
+Analyzing codebase at: {PROJECT_PATH}
+Output will be saved to: {PROJECT_PATH}/.planning/CODEBASE.md
+
+Proceed?
+```
+
+---
+
 ### Step 1: Structural Analysis
 
 **Goal:** Understand project layout and tech stack.
@@ -119,7 +145,7 @@ Agent 4: "Find configuration and environment handling"
 
 **Goal:** Produce reference document for planning.
 
-Create `.gsd/CODEBASE.md`:
+Create `.planning/CODEBASE.md`:
 
 ```markdown
 # Codebase Map
@@ -175,7 +201,7 @@ Create `.gsd/CODEBASE.md`:
 ## Output
 
 ```
-.gsd/
+.planning/
 └── CODEBASE.md    # Complete codebase analysis
 ```
 
